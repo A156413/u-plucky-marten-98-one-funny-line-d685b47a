@@ -21,6 +21,8 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY_TEXT)
+    # 0644, not 0600: the grader reads the entry as another user, so the
+    # file must stay world-readable. Only the file is chmodded, never /output.
     os.chmod(path, 0o644)
     print(ENTRY_TEXT)
 
